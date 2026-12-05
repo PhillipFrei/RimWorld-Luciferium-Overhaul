@@ -15,6 +15,24 @@ jobs:
         run: python3 tests/check_static.py
       - name: Compile against RimWorld 1.6.4871 reference assemblies
         run: dotnet build Source/LuciferiumOverhaul.csproj -c Release
+      - name: Upload complete source snapshot for backups and handovers
+        uses: actions/upload-artifact@v4
+        with:
+          name: Litmitless-Luciferium-Source
+          path: |
+            .github/workflows/build.yml
+            .gitignore
+            About/
+            Defs/
+            Patches/
+            Source/
+            !Source/bin/
+            !Source/obj/
+            tests/
+            README.md
+            TESTPLAN_*.md
+            TESTRESULTS_*.md
+          include-hidden-files: true
       - name: Assemble mod directory
         run: |
           mkdir -p output/LuciferiumOverhaul/Assemblies
