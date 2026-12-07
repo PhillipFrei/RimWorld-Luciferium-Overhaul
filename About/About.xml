@@ -3,8 +3,8 @@
   <name>Litmitless Luciferium</name>
   <author>Litmitless Luciferium Project</author>
   <packageId>local.luciferiumoverhaul</packageId>
-  <description>Luciferium rebalanced for RimWorld 1.6: powerful body enhancements, configurable healing and withdrawal, age reversal, and improved glitterworld medicine. Back up your save before updating.</description>
+  <description>Luciferium rebalanced for RimWorld 1.6 and 1.7: powerful body enhancements, configurable healing and withdrawal, age reversal, and improved glitterworld medicine. Back up your save before updating.</description>
   <modDependencies><li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li></modDependencies>
   <loadAfter><li>brrainz.harmony</li></loadAfter>
-  <supportedVersions><li>1.6</li></supportedVersions>
+  <supportedVersions><li>1.6</li><li>1.7</li></supportedVersions>
 </ModMetaData>
