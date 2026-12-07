@@ -28,8 +28,21 @@ namespace LuciferiumOverhaul
         public int targetAgeYears = DefaultTargetAgeYears;
         public int rejuvenationYearsPerDay = DefaultRejuvenationYearsPerDay;
 
+        public int luzitechPsychicFactor = 10;
+public int luzitechMeleeDodgePercent = 90;
+public int luzitechRangedDodgePercent = 90;
+public int luzitechMovementFactor = 10;
+public int luzitechWorkFactor = 10;
+public int luzitechLearningFactor = 10;
+
         public void ResetToDefaults()
         {
+            luzitechPsychicFactor = 10;
+            luzitechMeleeDodgePercent = 90;
+            luzitechRangedDodgePercent = 90;
+            luzitechMovementFactor = 10;
+            luzitechWorkFactor = 10;
+            luzitechLearningFactor = 10;
             moodBonus = DefaultMoodBonus;
             severeWithdrawalMood = DefaultWithdrawalMood;
             luciferiumFallPerDay = DefaultNeedFallPerDay;
@@ -45,6 +58,12 @@ namespace LuciferiumOverhaul
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref luzitechPsychicFactor, "luzitechPsychicFactor", 10);
+            Scribe_Values.Look(ref luzitechMeleeDodgePercent, "luzitechMeleeDodgePercent", 90);
+            Scribe_Values.Look(ref luzitechRangedDodgePercent, "luzitechRangedDodgePercent", 90);
+            Scribe_Values.Look(ref luzitechMovementFactor, "luzitechMovementFactor", 10);
+            Scribe_Values.Look(ref luzitechWorkFactor, "luzitechWorkFactor", 10);
+            Scribe_Values.Look(ref luzitechLearningFactor, "luzitechLearningFactor", 10);
             Scribe_Collections.Look(ref blockedMajorHediffs, "blockedMajorHediffs", LookMode.Value);
             Scribe_Collections.Look(ref forcedMajorHediffs, "forcedMajorHediffs", LookMode.Value);
             if (blockedMajorHediffs == null) blockedMajorHediffs = new List<string>();
@@ -95,7 +114,7 @@ namespace LuciferiumOverhaul
         public override void DoSettingsWindowContents(Rect rect)
         {
             const float bottomArea = 52f;
-            const float contentHeight = 1030f;
+            const float contentHeight = 1570f;
             Rect viewRect = new Rect(rect.x, rect.y, rect.width, Math.Max(100f, rect.height - bottomArea));
             Rect contentRect = new Rect(0f, 0f, Math.Max(200f, rect.width - 22f), contentHeight);
 
@@ -158,6 +177,24 @@ namespace LuciferiumOverhaul
             list.Label("GLITTERWORLD MEDICINE");
             list.Label("Medical potency: 200% | Maximum tending quality: 150%.");
             list.Label("After tending: 5x injury healing and 10x immunity gain for 12 hours.");
+
+list.Gap();
+            list.Label("LUZITECH SPECIALIZATIONS");
+            list.Label("Biotech required; Psycast also requires Royalty. Bonuses stop during withdrawal.");
+            list.Label("Psychic multiplier: " + settings.luzitechPsychicFactor);
+            settings.luzitechPsychicFactor = (int)Math.Round(list.Slider(settings.luzitechPsychicFactor, 1, 10));
+            list.Label("Melee dodge (%): " + settings.luzitechMeleeDodgePercent);
+            settings.luzitechMeleeDodgePercent = (int)Math.Round(list.Slider(settings.luzitechMeleeDodgePercent, 0, 95) / 5f) * 5;
+            list.Label("Ranged dodge (%): " + settings.luzitechRangedDodgePercent);
+            settings.luzitechRangedDodgePercent = (int)Math.Round(list.Slider(settings.luzitechRangedDodgePercent, 0, 95) / 5f) * 5;
+            list.Label("Movement bonus multiplier: " + settings.luzitechMovementFactor);
+            settings.luzitechMovementFactor = (int)Math.Round(list.Slider(settings.luzitechMovementFactor, 1, 10));
+            list.Label("Work speed multiplier: " + settings.luzitechWorkFactor);
+            settings.luzitechWorkFactor = (int)Math.Round(list.Slider(settings.luzitechWorkFactor, 1, 10));
+            list.Label("Learning multiplier: " + settings.luzitechLearningFactor);
+            settings.luzitechLearningFactor = (int)Math.Round(list.Slider(settings.luzitechLearningFactor, 1, 10));
+            list.Label("Luzitech: 2 biological years reversed per day to the existing target age.");
+            list.Label("Defense: qualifying combat damage -50%; pain -90%. Quality unchanged.");
 
             list.End();
             Widgets.EndScrollView();

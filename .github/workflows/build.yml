@@ -1,7 +1,7 @@
 name: RimWorld 1.6 build
 on:
   push:
-    branches: [main]
+    branches: [main, "codex/luzitech-*"]
   workflow_dispatch:
 jobs:
   build:
@@ -12,7 +12,10 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - name: Validate XML and exact recipe quantities
-        run: python3 tests/check_static.py
+        run: |
+          python3 tests/check_static.py
+          python3 tests/check_luzitech.py
+          dotnet run --project tests/Rules/Rules.csproj -c Release
       - name: Compile against RimWorld 1.6.4871 reference assemblies
         run: dotnet build Source/LuciferiumOverhaul.csproj -c Release
       - name: Upload complete source snapshot for backups and handovers
@@ -25,20 +28,23 @@ jobs:
             About/
             Defs/
             Patches/
+            Textures/
             Source/
             !Source/bin/
             !Source/obj/
             tests/
+            !tests/**/bin/
+            !tests/**/obj/
             README.md
             TESTPLAN_*.md
             TESTRESULTS_*.md
           include-hidden-files: true
       - name: Assemble mod directory
         run: |
-          mkdir -p output/LuciferiumOverhaul/Assemblies
-          cp Source/bin/Release/net472/LuciferiumOverhaul.dll output/LuciferiumOverhaul/Assemblies/
-          cp -R About Defs Patches output/LuciferiumOverhaul/
+          mkdir -p output/Litmitless-Luciferium-RimWorld-1.6/Assemblies
+          cp Source/bin/Release/net472/LuciferiumOverhaul.dll output/Litmitless-Luciferium-RimWorld-1.6/Assemblies/
+          cp -R About Defs Patches Textures output/Litmitless-Luciferium-RimWorld-1.6/
       - uses: actions/upload-artifact@v4
         with:
           name: Litmitless-Luciferium-RimWorld-1.6
-          path: output/LuciferiumOverhaul/
+          path: output/
