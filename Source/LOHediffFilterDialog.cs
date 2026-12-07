@@ -55,6 +55,7 @@ namespace LuciferiumOverhaul
                 string n = def.defName;
                 bool protectedState = LOHealingComp.IsProtectedGeneticState(n)
                     || n.Equals("LuciferiumAddiction", StringComparison.OrdinalIgnoreCase)
+                    || n.StartsWith("LO_Luzitech", StringComparison.Ordinal)
                     || n.Equals("LuciferiumHigh", StringComparison.OrdinalIgnoreCase)
                     || n.IndexOf("Pregnan", StringComparison.OrdinalIgnoreCase) >= 0;
 

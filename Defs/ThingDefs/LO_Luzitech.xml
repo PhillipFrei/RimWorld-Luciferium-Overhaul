@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="DrugPillBase" MayRequire="Ludeon.RimWorld.Biotech,Ludeon.RimWorld.Royalty">
+    <defName>LO_LuzitechPsycast</defName>
+    <label>Luzitech Psycast</label>
+    <description>Permanent psycast specialization. Replaces any previous Luzitech specialization. Maintained by normal luciferium; specialization bonuses stop during withdrawal. The permanent, lethal luciferium dependency remains. Requires Biotech and Royalty.</description>
+    <graphicData>
+      <texPath>Things/Item/Drug/LuzitechPsycast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <techLevel>Archotech</techLevel>
+    <statBases>
+      <MarketValue>6000</MarketValue>
+      <Mass>0.01</Mass>
+    </statBases>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>LuciferiumHigh</hediffDef>
+          <severity>1</severity>
+        </li>
+        <li Class="LuciferiumOverhaul.IngestionOutcomeDoer_Luzitech">
+          <specialization>LO_LuzitechPsycast</specialization>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>Luciferium</chemical>
+        <addictiveness>1</addictiveness>
+        <needLevelOffset>0.9</needLevelOffset>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="DrugPillBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>LO_LuzitechDefense</defName>
+    <label>Luzitech Defense</label>
+    <description>Permanent defense specialization. Replaces any previous Luzitech specialization. Maintained by normal luciferium; specialization bonuses stop during withdrawal. The permanent, lethal luciferium dependency remains. Requires Biotech.</description>
+    <graphicData>
+      <texPath>Things/Item/Drug/LuzitechDefense</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <techLevel>Archotech</techLevel>
+    <statBases>
+      <MarketValue>6000</MarketValue>
+      <Mass>0.01</Mass>
+    </statBases>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>LuciferiumHigh</hediffDef>
+          <severity>1</severity>
+        </li>
+        <li Class="LuciferiumOverhaul.IngestionOutcomeDoer_Luzitech">
+          <specialization>LO_LuzitechDefense</specialization>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>Luciferium</chemical>
+        <addictiveness>1</addictiveness>
+        <needLevelOffset>0.9</needLevelOffset>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="DrugPillBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>LO_LuzitechWork</defName>
+    <label>Luzitech Work</label>
+    <description>Permanent work specialization. Replaces any previous Luzitech specialization. Maintained by normal luciferium; specialization bonuses stop during withdrawal. The permanent, lethal luciferium dependency remains. Requires Biotech.</description>
+    <graphicData>
+      <texPath>Things/Item/Drug/LuzitechWork</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <techLevel>Archotech</techLevel>
+    <statBases>
+      <MarketValue>6000</MarketValue>
+      <Mass>0.01</Mass>
+    </statBases>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>LuciferiumHigh</hediffDef>
+          <severity>1</severity>
+        </li>
+        <li Class="LuciferiumOverhaul.IngestionOutcomeDoer_Luzitech">
+          <specialization>LO_LuzitechWork</specialization>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>Luciferium</chemical>
+        <addictiveness>1</addictiveness>
+        <needLevelOffset>0.9</needLevelOffset>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

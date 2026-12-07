@@ -35,3 +35,14 @@ Internal assembly name and packageId (`LuciferiumOverhaul.dll`, `local.luciferiu
 GitHub Actions compiles against RimWorld 1.6.4871 reference assemblies from the Ludeon-authorized `Krafs.Rimworld.Ref` package. No original game DLLs are checked in.
 
 As always, back up existing saves before changing your mod list. Compiler success does not replace a real in-game test.
+
+
+## Luzitech specializations
+
+Biotech enables permanent, mutually exclusive Luzitech Defense and Work. Psycast additionally requires Royalty. Craft at the Drug Lab; each recipe consumes one Luciferium and one Archite capsule, plus two psylink neuroformers (Psycast), two archotech legs and one eye (Defense), or two archotech arms and one eye (Work).
+
+Normal luciferium maintains the specialization and the original permanent dependency. Taking another specialization replaces the previous one. Bonuses stop during withdrawal. Active Luzitech reverses two biological years per day to the existing target age. Existing healing and withdrawal rules remain.
+
+Defaults: Psycast 10x sensitivity, heat capacity/recovery and psyfocus gain; Defense 90% melee/direct physical projectile dodge, 10x the existing movement bonus, 50% qualifying physical combat damage and 10% pain; Work 10x work and learning, with research/building/medical speed inherited once through general work. Quality, psycast cost/range and psylink level are unchanged.
+
+New sliders persist and participate in Reset to Defaults. See TESTPLAN_LUZITECH.md for exact scope and pending runtime tests. The build targets 1.6; retained 1.7 metadata is not evidence of tested 1.7 compatibility.

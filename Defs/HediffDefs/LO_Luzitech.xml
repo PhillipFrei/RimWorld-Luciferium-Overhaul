@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <HediffDef MayRequire="Ludeon.RimWorld.Biotech,Ludeon.RimWorld.Royalty">
+    <defName>LO_LuzitechPsycast</defName>
+    <label>Luzitech Psycast</label>
+    <description>Permanent specialization. Requires an active luciferium supply. Bonuses are disabled during withdrawal.</description>
+    <hediffClass>LuciferiumOverhaul.Hediff_Luzitech</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+  <HediffDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>LO_LuzitechDefense</defName>
+    <label>Luzitech Defense</label>
+    <description>Permanent specialization. Requires an active luciferium supply. Bonuses are disabled during withdrawal.</description>
+    <hediffClass>LuciferiumOverhaul.Hediff_Luzitech</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+  <HediffDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>LO_LuzitechWork</defName>
+    <label>Luzitech Work</label>
+    <description>Permanent specialization. Requires an active luciferium supply. Bonuses are disabled during withdrawal.</description>
+    <hediffClass>LuciferiumOverhaul.Hediff_Luzitech</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+</Defs>

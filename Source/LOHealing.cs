@@ -41,7 +41,8 @@ namespace LuciferiumOverhaul
             if (h?.def == null) return false;
             string n = h.def.defName ?? "";
             if (n.Equals("LuciferiumAddiction", StringComparison.OrdinalIgnoreCase)
-                || n.Equals("LuciferiumHigh", StringComparison.OrdinalIgnoreCase)
+                || n.StartsWith("LO_Luzitech", StringComparison.Ordinal)
+                    || n.Equals("LuciferiumHigh", StringComparison.OrdinalIgnoreCase)
                 || IsProtectedGeneticState(n))
                 return false;
 
@@ -141,7 +142,7 @@ namespace LuciferiumOverhaul
             long target = (long)Settings.targetAgeYears * GenDate.TicksPerYear;
             long age = Pawn.ageTracker.AgeBiologicalTicks;
             if (age > target)
-                Pawn.ageTracker.AgeBiologicalTicks = Math.Max(target, age - (long)Settings.rejuvenationYearsPerDay * GenDate.TicksPerYear);
+                Pawn.ageTracker.AgeBiologicalTicks = LuzitechRules.RejuvenatedAge(age, target, GenDate.TicksPerYear, Luzitech.Active(Pawn) != null ? 2 : Settings.rejuvenationYearsPerDay);
         }
 
         public override void CompExposeData()
